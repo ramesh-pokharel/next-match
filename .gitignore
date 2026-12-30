@@ -15,7 +15,10 @@
 
 # next.js
 /.next/
+.next/
+node_modules/
 /out/
+out/
 
 # production
 /build
@@ -31,7 +34,7 @@ yarn-error.log*
 .pnpm-debug.log*
 
 # env files (can opt-in for committing if needed)
-.env*
+.env
 
 # vercel
 .vercel
@@ -39,3 +42,16 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+node_modules/
+dist/
+
+
+
+/src/generated/prisma
+/.agents
+/.claude
+/.windsurf
+.agents/
+.claude/
+.windsurf/
+prisma/dev.db
