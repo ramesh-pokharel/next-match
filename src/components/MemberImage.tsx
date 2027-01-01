@@ -21,7 +21,7 @@ const MemberImage = ({ photo, enableLightbox }: Props) => {
       height={300}
       crop="fill"
       gravity="face"
-      className="block w-[min(75vw,32rem)] max-h-[65vh] object-contain rounded-xl"
+      className="aspect-square w-full object-cover rounded-xl"
     />
   ) : (
     <Image
@@ -31,7 +31,7 @@ const MemberImage = ({ photo, enableLightbox }: Props) => {
       loading="eager"
       sizes="(max-width: 768px) 100vw, 33vw"
       src={photo.url}
-      className="block w-[min(75vw,32rem)] max-h-[65vh] object-contain rounded-xl"
+      className="aspect-square w-full object-cover rounded-xl"
     />
   );
 
@@ -50,7 +50,7 @@ const MemberImage = ({ photo, enableLightbox }: Props) => {
         <img
           src={photo.url}
           alt="Image of member"
-          className="max-h-[85vh] max-w-full w-auto h-auto block"
+          className="block w-[min(75vw,32rem)] max-h-[65vh] object-contain rounded-xl"
         />
       </AppModal>
     </>

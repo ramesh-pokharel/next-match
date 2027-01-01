@@ -1,6 +1,6 @@
 "use client";
 import { authClient } from "@/lib/auth-client";
-import { chatSchema } from "@/lib/schemas/chatSchema";
+
 import { LoginSchema, loginSchema } from "@/lib/schemas/loginSchema";
 import {
   Button,
@@ -77,6 +77,7 @@ const LoginForm = () => {
       <form
         onSubmit={handleSubmit(onSubmit)}
         className="flex flex-col gap-4 px-6 py-4"
+        id="login-form"
       >
         <TextField
           defaultValue=""
@@ -100,7 +101,7 @@ const LoginForm = () => {
           <FieldError>{errors.password?.message}</FieldError>
         </TextField>
 
-        <Button type="submit" isPending={isSubmitting} className="w-full">
+        <Button type="submit" isPending={isSubmitting} aria-label="submit" className="w-full">
           Sign in
         </Button>
         <Link href="/forgot-password" className="text-sm text-accent text-center hover:underline">

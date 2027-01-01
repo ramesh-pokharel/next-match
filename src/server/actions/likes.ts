@@ -39,7 +39,7 @@ export async function toggleLikeMember(targetUserId: string, isLiked?: boolean){
                 }
             });
 
-            pusherServer.trigger(`private-${targetUserId}`, "like:new", {
+            await pusherServer.trigger(`private-${targetUserId}`, "like:new", {
                 name: like.sourceMember.name,
                 image: like.sourceMember.image,
                 userId: like.sourceMember.userId

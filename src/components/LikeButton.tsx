@@ -33,7 +33,7 @@ const LikeButton = ({ targetUserId, hasLiked }: Props) => {
                     <AiFillHeart size={24} className={hasLiked ? "fill-rose-500": "fill-neutral-500/70"} />
                 </>
             ) : (
-                <PiSpinnerGap size= {32} className="fille-white animate-spin" />
+                <PiSpinnerGap size= {32} className="fill-white animate-spin" />
             )}
 
         </div>

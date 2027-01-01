@@ -1,12 +1,16 @@
 "use client";
 
 import { authClient } from "@/lib/auth-client";
+import { FILTER_COOKIE } from "@/lib/useFilterParams";
+import Cookies from "js-cookie";
 import { transformImageUrl } from "@/lib/util";
 import { Avatar, Dropdown, Label, Separator } from "@heroui/react"
 import { User } from "better-auth"
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ComponentProps } from "react";
+import { useFilterStore } from "@/lib/hooks/useFilterStore";
+
 
 type Props = {
     user: User;
@@ -15,15 +19,17 @@ type Props = {
 const UserMenu = ({ user }: Props) => {
 
     const router = useRouter();
+    const setQuery = useFilterStore(state => state.setQuery);
 
     const signOut = async () => {
         await authClient.signOut({
             fetchOptions: {
                 onSuccess: () => {
-                    document.cookie = `memberFilters=; path=/; max-age=0`;
-                    
-                    router.push("/");
+                    Cookies.remove(FILTER_COOKIE);
+                    setQuery("");
+                    router.push("/");                    
                     router.refresh();
+                    
                 }
             }
         })

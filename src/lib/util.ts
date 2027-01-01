@@ -8,7 +8,7 @@ export function calculateAge(dob: string | Date){
 }
 
 export function formatShortDateTime(date: Date){
-    return format(date, 'dd MMM yy h:mm:a');
+    return format(date, 'dd MMM yy h:mm a');
 }
 
 export function timeAgo(date: string){

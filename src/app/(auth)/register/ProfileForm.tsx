@@ -57,7 +57,7 @@ const ProfileForm = ({ control, setValue }: Props) => {
             className="pb-3"
           >
             <Label>Gender</Label>
-            <div className="grid grid-cols-2 ga-x-4">
+            <div className="grid grid-cols-2 gap-x-4">
               {genderList.map(({ value, icon: Icon, label }) => (
                 <Radio key={value} value={value} className="group mt-0">
                   <Radio.Content

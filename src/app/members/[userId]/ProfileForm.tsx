@@ -66,12 +66,13 @@ const ProfileForm = ({ member }: Props) => {
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col w-full gap-3">
+    <form onSubmit={handleSubmit(onSubmit)} id="profile-form" className="flex flex-col w-full gap-3">
       <Controller
         name="name"
         control={control}
         render={({ field, fieldState }) => (
           <TextField
+            aria-label="Display name"
             value={field.value}
             onChange={field.onChange}
             onBlur={field.onBlur}
@@ -91,6 +92,7 @@ const ProfileForm = ({ member }: Props) => {
         render={({ field, fieldState }) => (
           <TextField
             value={field.value}
+            aria-label="Display name"
             onChange={field.onChange}
             onBlur={field.onBlur}
             name={field.name}
@@ -111,6 +113,7 @@ const ProfileForm = ({ member }: Props) => {
             <TextField
               className="w-full"
               value={field.value}
+              aria-label="Display name"
               onChange={field.onChange}
               onBlur={field.onBlur}
               name={field.name}
@@ -130,6 +133,7 @@ const ProfileForm = ({ member }: Props) => {
             <TextField
               className="w-full"
               value={field.value}
+              aria-label="Display name"
               onChange={field.onChange}
               onBlur={field.onBlur}
               name={field.name}

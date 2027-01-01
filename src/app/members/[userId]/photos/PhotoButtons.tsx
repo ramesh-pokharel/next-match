@@ -3,9 +3,12 @@
 import DeleteButton from "@/components/DeleteButton";
 import StartButton from "@/components/StartButton";
 import { Photo } from "@/generated/prisma/client";
+import { authClient } from "@/lib/auth-client";
 import { deleteImage, setMainImage } from "@/server/actions/photoActions";
 import { User } from "better-auth";
+import {useRouter} from "next/navigation";
 import clsx from "clsx";
+
 import { useTransition } from "react";
 
 type Props = {
@@ -15,14 +18,17 @@ type Props = {
 const PhotoButtons = ({ photo, user }: Props) => {
   const [isMainPending, startMainTransition] = useTransition();
   const [isDeletePending, startDeleteTransition] = useTransition();
-
+  const router = useRouter();
   const canSetMain = photo.status === "approved";
 
   const onSetMain = (photo: Photo) => {
     if (!canSetMain) return;
     startMainTransition(async () => {
       await setMainImage(photo.id);
+      await authClient.getSession({query: {disableCookieCache: true}});
+      
     });
+    router.refresh();
   };
 
   const onDeleteImage = (photo: Photo) => {

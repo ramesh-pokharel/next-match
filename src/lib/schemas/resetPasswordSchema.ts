@@ -9,8 +9,8 @@ export const forgotPasswordSchema = z.object({
 });
 
 export const resetPasswordSchema = z.object({
-    password: requiredString("password", 6),
-    confirmPassword: requiredString("confirmPassword", 6),
+    password: requiredString("password", 8),
+    confirmPassword: requiredString("confirmPassword", 8),
 })
   .refine((data) => data.password === data.confirmPassword, {
         message: "Passwords do not match",

@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
+  serverExternalPackages: ["pusher"],
   images: {
     remotePatterns: [
       {protocol: "https", hostname: "randomuser.me"},

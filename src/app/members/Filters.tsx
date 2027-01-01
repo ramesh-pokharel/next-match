@@ -11,7 +11,7 @@ import {
   Spinner,
   Switch,
 } from "@heroui/react";
-import { useEffect } from "react";
+
 import { FaFemale, FaMale } from "react-icons/fa";
 
 type Props = {
@@ -25,11 +25,7 @@ const defaultFilters: UserFilters = {
 };
 
 const Filters = ({ totalCount }: Props) => {
-  const { searchParams, commit, isPending, restore } = useFilterParams();
-
-  useEffect(() => {
-    if (!searchParams.toString()) restore();
-  }, [restore, searchParams]);
+  const { searchParams, commit, isPending } = useFilterParams();
 
   const ageRangeParams = searchParams.get("ageRange");
   const genderParam = searchParams.get("gender");

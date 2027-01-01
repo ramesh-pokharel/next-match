@@ -18,7 +18,7 @@ export default function ErrorPage({
     }, [error])
 
     return (
-        <div className='flex flex-col items-center justify-center gap-2 h-[100vh-6rem]'>
+        <div className='flex flex-col items-center justify-center gap-2 h-[calc(100vh-6rem)]'>
             <Card className='w-2/5 mx-auto shadow-xl py-10'>
                 <Card.Header className='flex flex-col items-center justify-center'>
                     <div className='flex flex-col gap-2 items-center'>

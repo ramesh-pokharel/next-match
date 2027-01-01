@@ -26,7 +26,7 @@ export async function POST(request: Request){
                 user_id: user.id,
                 user_info: {
                     name: user.name,
-                    email: user.email
+                    // email: user.email
                 }
             }
 

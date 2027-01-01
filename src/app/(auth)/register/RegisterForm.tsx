@@ -86,6 +86,7 @@ const RegisterForm = () => {
             : userForm.handleSubmit(onNext)
         }
         className="flex flex-col gap-4 px-6 py-4"
+        id="register-form"
       >
         {activeState === 0 ? (
           <UserForm control={userForm.control} />

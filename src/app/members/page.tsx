@@ -52,7 +52,7 @@ function parseFilters(
     gender:
       typeof sp.gender === "string" ? sp.gender.split(",") : ["male", "female"],
     page: Number(sp.page) || 1,
-    pageSize: Number(sp.pageSize) || DEFAULT_PAGE_SIZE,
+    pageSize: Math.min(Math.max(Number(sp.pageSize) || DEFAULT_PAGE_SIZE, 1), 50),
     withPhoto: sp.withPhoto !== "false",
   };
 }
