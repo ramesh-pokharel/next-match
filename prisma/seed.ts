@@ -6,12 +6,19 @@ import { membersData } from "./membersData";
 import prisma from "@/lib/prisma";
 
 async function seedAdmin(){
+    const email = process.env.ADMIN_EMAIL;
+    const password = process.env.ADMIN_PASSWORD;
+
+    if(!email || !password){
+        throw new Error("AADMIN_EMAIL and ADMIN_PASSWORD must be set");
+    }
+
     const result = await auth.api.signUpEmail({
         body: {
-            email: "admin@test.com",
-            password: "Pa$$w0rd",
+            email,
+            password,
             name: "Admin"
-        }
+        },
     });
     await prisma.user.update({
         where: {id: result.user.id},
@@ -19,12 +26,16 @@ async function seedAdmin(){
     })
 }
 async function seedUsers() {
-
+    const user_password = process.env.SEED_USER_PASSWORD;
+    if(!user_password){
+        throw new Error("SEED_USER_PASSWORD must be set");
+    }
+    
     for (const member of membersData) {
         const result = await auth.api.signUpEmail({
             body: {
                 email: member.email,
-                password: "Pa$$w0rd",
+                password: user_password,
                 name: member.name,
                 image: member.image
             }
@@ -67,8 +78,8 @@ async function main(){
         console.log("Database already contains users. Skipping")
         return;
     }
-    await seedUsers();
     await seedAdmin();
+    await seedUsers();
 }
 
 main()
